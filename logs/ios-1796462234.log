@@ -1,0 +1,42 @@
+== toolchain ==
+Xcode 27.2
+Build version 27B52
+SDK: /Applications/Xcode-27.2.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk
+== sources ==
+total 64
+drwxr-xr-x  8 builder  staff   256 Dec  5 09:17 .
+drwxr-xr-x  8 builder  staff   256 Dec  5 09:17 ..
+-rw-r--r--  1 builder  staff   143 Dec  5 09:17 AlbumRelayApp.swift
+-rw-r--r--  1 builder  staff   480 Dec  5 09:17 Config.swift
+-rw-r--r--  1 builder  staff  3049 Dec  5 09:17 ContentView.swift
+-rw-r--r--  1 builder  staff  3197 Dec  5 09:17 MiniZip.swift
+-rw-r--r--  1 builder  staff  6912 Dec  5 09:17 SyncEngine.swift
+-rw-r--r--  1 builder  staff  5116 Dec  5 09:17 TelegramClient.swift
+swift file count: 6
+== compile arm64 iOS 16.0 ==
+Sources/MiniZip.swift:97:9: error: use of 'withUnsafeBytes' refers to instance method rather than global function 'withUnsafeBytes(of:_:)' in module 'Swift'
+ 95 |     mutating func appendU16(_ value: UInt16) {
+ 96 |         var v = value.littleEndian
+ 97 |         withUnsafeBytes(of: &v) { append(contentsOf: $0) }
+    |         |- error: use of 'withUnsafeBytes' refers to instance method rather than global function 'withUnsafeBytes(of:_:)' in module 'Swift'
+    |         `- note: use 'Swift.' to reference the global function in module 'Swift'
+ 98 |     }
+ 99 | 
+
+Swift.withUnsafeBytes:1:13: note: 'withUnsafeBytes(of:_:)' declared here
+1 | public func withUnsafeBytes<T, E, Result>(of value: inout T, _ body: (UnsafeRawBufferPointer) throws(E) -> Result) throws(E) -> Result where E : Error, T : ~Copyable, T : ~Escapable, Result : ~Copyable
+  |             `- note: 'withUnsafeBytes(of:_:)' declared here
+
+Sources/MiniZip.swift:102:9: error: use of 'withUnsafeBytes' refers to instance method rather than global function 'withUnsafeBytes(of:_:)' in module 'Swift'
+100 |     mutating func appendU32(_ value: UInt32) {
+101 |         var v = value.littleEndian
+102 |         withUnsafeBytes(of: &v) { append(contentsOf: $0) }
+    |         |- error: use of 'withUnsafeBytes' refers to instance method rather than global function 'withUnsafeBytes(of:_:)' in module 'Swift'
+    |         `- note: use 'Swift.' to reference the global function in module 'Swift'
+103 |     }
+104 | }
+
+Swift.withUnsafeBytes:1:13: note: 'withUnsafeBytes(of:_:)' declared here
+1 | public func withUnsafeBytes<T, E, Result>(of value: inout T, _ body: (UnsafeRawBufferPointer) throws(E) -> Result) throws(E) -> Result where E : Error, T : ~Copyable, T : ~Escapable, Result : ~Copyable
+  |             `- note: 'withUnsafeBytes(of:_:)' declared here
+BUILD FAILED (exit 1)
