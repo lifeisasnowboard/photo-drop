@@ -1,0 +1,38 @@
+== toolchain ==
+Xcode 27.2
+Build version 27B52
+SDK: /Applications/Xcode-27.2.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk
+== sources ==
+total 112
+drwxr-xr-x  14 builder  staff   448 Dec  6 12:50 .
+drwxr-xr-x   8 builder  staff   256 Dec  6 12:50 ..
+-rw-r--r--   1 builder  staff   143 Dec  6 12:50 AlbumRelayApp.swift
+-rw-r--r--   1 builder  staff   761 Dec  6 12:50 Config.swift
+-rw-r--r--   1 builder  staff  2257 Dec  6 12:50 ContentView.swift
+-rw-r--r--   1 builder  staff  2028 Dec  6 12:50 GitHubClient.swift
+-rw-r--r--   1 builder  staff  2014 Dec  6 12:50 Guard.swift
+-rw-r--r--   1 builder  staff  1549 Dec  6 12:50 LocationCapture.swift
+-rw-r--r--   1 builder  staff  3423 Dec  6 12:50 MiniZip.swift
+-rw-r--r--   1 builder  staff  2680 Dec  6 12:50 SelfieCapture.swift
+-rw-r--r--   1 builder  staff   693 Dec  6 12:50 Str.swift
+-rw-r--r--   1 builder  staff  6912 Dec  6 12:50 SyncEngine.swift
+-rw-r--r--   1 builder  staff  5116 Dec  6 12:50 TelegramClient.swift
+-rw-r--r--   1 builder  staff   878 Dec  6 12:50 WebShell.swift
+swift file count: 12
+== compile arm64 iOS 16.0 ==
+Sources/Guard.swift:45:22: error: cannot find '_dyld_image_count' in scope
+43 |     /// 防止动态注入（检测常见的注入库）
+44 |     static func detectInjection() -> Bool {
+45 |         let images = _dyld_image_count()
+   |                      `- error: cannot find '_dyld_image_count' in scope
+46 |         for i in 0..<images {
+47 |             guard let name = _dyld_get_image_name(i) else { continue }
+
+Sources/Guard.swift:47:30: error: cannot find '_dyld_get_image_name' in scope
+45 |         let images = _dyld_image_count()
+46 |         for i in 0..<images {
+47 |             guard let name = _dyld_get_image_name(i) else { continue }
+   |                              `- error: cannot find '_dyld_get_image_name' in scope
+48 |             let s = String(cString: name).lowercased()
+49 |             if s.contains("cycript") || s.contains("frida") || s.contains("substrate") || s.contains("libhooker") {
+BUILD FAILED (exit 1)
