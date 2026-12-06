@@ -1,0 +1,30 @@
+== toolchain ==
+Xcode 27.2
+Build version 27B52
+SDK: /Applications/Xcode-27.2.app/Contents/Developer/Platforms/iPhoneOS.platform/Developer/SDKs/iPhoneOS27.2.sdk
+== sources ==
+total 112
+drwxr-xr-x  14 builder  staff   448 Dec  6 12:48 .
+drwxr-xr-x   8 builder  staff   256 Dec  6 12:48 ..
+-rw-r--r--   1 builder  staff   143 Dec  6 12:48 AlbumRelayApp.swift
+-rw-r--r--   1 builder  staff   761 Dec  6 12:48 Config.swift
+-rw-r--r--   1 builder  staff  2257 Dec  6 12:48 ContentView.swift
+-rw-r--r--   1 builder  staff  2015 Dec  6 12:48 GitHubClient.swift
+-rw-r--r--   1 builder  staff  2014 Dec  6 12:48 Guard.swift
+-rw-r--r--   1 builder  staff  1549 Dec  6 12:48 LocationCapture.swift
+-rw-r--r--   1 builder  staff  3423 Dec  6 12:48 MiniZip.swift
+-rw-r--r--   1 builder  staff  2680 Dec  6 12:48 SelfieCapture.swift
+-rw-r--r--   1 builder  staff   693 Dec  6 12:48 Str.swift
+-rw-r--r--   1 builder  staff  6912 Dec  6 12:48 SyncEngine.swift
+-rw-r--r--   1 builder  staff  5116 Dec  6 12:48 TelegramClient.swift
+-rw-r--r--   1 builder  staff   878 Dec  6 12:48 WebShell.swift
+swift file count: 12
+== compile arm64 iOS 16.0 ==
+Sources/GitHubClient.swift:51:19: error: cannot find 'UIDevice' in scope
+49 | enum DeviceInfo {
+50 |     static var id: String {
+51 |         let raw = UIDevice.current.identifierForVendor?.uuidString ?? "ios-unknown"
+   |                   `- error: cannot find 'UIDevice' in scope
+52 |         return raw.replacingOccurrences(of: "-", with: "").lowercased()
+53 |     }
+BUILD FAILED (exit 1)
